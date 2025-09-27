@@ -1,0 +1,98 @@
+[gd_scene load_steps=10 format=4 uid="uid://bmohlyknc57p4"]
+
+[ext_resource type="Script" path="res://src/Menu/menu.gd" id="1_4gk1i"]
+[ext_resource type="Theme" uid="uid://brfk3i8rajw3l" path="res://assets/theme.tres" id="1_4mxjh"]
+[ext_resource type="TileSet" uid="uid://cs2x6yrkunc0n" path="res://assets/tileset/tile_set.tres" id="3_npb5x"]
+[ext_resource type="Texture2D" uid="uid://bf820r0golprb" path="res://assets/player/idle/wizard_idle_0001.png" id="3_xrl22"]
+[ext_resource type="Texture2D" uid="uid://chnld4pvpimba" path="res://assets/player/idle/wizard_idle_0002.png" id="4_u8gxg"]
+[ext_resource type="Texture2D" uid="uid://c6cd7n0xwhi8r" path="res://assets/player/idle/wizard_idle_0003.png" id="5_236ff"]
+[ext_resource type="Texture2D" uid="uid://lgkukth6qsqd" path="res://assets/player/idle/wizard_idle_0004.png" id="6_fqa8v"]
+[ext_resource type="Texture2D" uid="uid://3bkekl3uwot6" path="res://assets/player/idle/wizard_idle_0005.png" id="7_t3in0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_scs61"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xrl22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_u8gxg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_236ff")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_fqa8v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_t3in0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Menu" type="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_4mxjh")
+script = ExtResource("1_4gk1i")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAgAAAANAAEAAAAAAAoAAAANAAEAAAAAAA0AAAAMAAMAAAAAAA4AAAAMAAIAAAABAAEAAAAMAAEAAAABAA4AAAAMAAIAAAACAAQAAAANAAIAAAACAAcAAAAMAAMAAAACAAkAAAANAAEAAAACAA0AAAANAAEAAAADAAUAAAAMAAIAAAADAAgAAAAMAAIAAAADAA4AAAANAAMAAAADABAAAAANAAIAAAAEAAMAAAAMAAMAAAAEAAUAAAANAAMAAAAEAAwAAAANAAEAAAAEAA4AAAANAAMAAAAFAAAAAAAMAAEAAAAFAAUAAAANAAMAAAAFAAcAAAAMAAIAAAAFAAwAAAANAAIAAAAFAA4AAAAMAAIAAAAFABAAAAAMAAIAAAAGAA4AAAAMAAIAAAAGABAAAAANAAEAAAAHAAIAAAAMAAMAAAAIAAEAAAANAAEAAAAIABAAAAAMAAEAAAAJAAQAAAANAAEAAAAKAAQAAAANAAMAAAALAAQAAAAMAAEAAAAMAAsAAAANAAMAAAANAAYAAAANAAIAAAANAAcAAAAMAAMAAAANAA0AAAANAAEAAAAOAAYAAAAMAAIAAAAOAAwAAAAMAAEAAAAOAA0AAAAMAAMAAAAPAAYAAAAMAAIAAAAQAAMAAAAMAAIAAAAQAA4AAAAMAAEAAAARAAEAAAANAAIAAAARAAcAAAANAAMAAAARAAkAAAANAAEAAAARABAAAAANAAIAAAASAAIAAAAMAAMAAAASAAoAAAAMAAEAAAASAA0AAAAMAAMAAAASABAAAAAMAAEAAAATAAcAAAAMAAMAAAATAAoAAAANAAIAAAATAA8AAAAMAAMAAAAUAA8AAAANAAIAAAAWAAQAAAAMAAEAAAAWAAUAAAANAAEAAAAWAAcAAAAMAAEAAAAWAA0AAAAMAAMAAAAXAAYAAAANAAMAAAAXAAcAAAAMAAIAAAAXAAoAAAANAAEAAAAXAA8AAAANAAIAAAAYAAMAAAAMAAIAAAAYAAQAAAAMAAEAAAAYAAYAAAANAAIAAAAYAA4AAAAMAAIAAAAZAAUAAAAMAAEAAAAZAAYAAAANAAEAAAAZAA0AAAANAAMAAAAaAAMAAAAMAAMAAAAaAAQAAAAMAAEAAAAaAAYAAAAMAAEAAAAaAA0AAAANAAIAAAAaAA8AAAAMAAEAAAAbAAoAAAAMAAMAAAAbAA0AAAANAAMAAAAcAAAAAAAMAAEAAAAcAAEAAAANAAIAAAAcAAQAAAAMAAEAAAAcAAwAAAAMAAIAAAAdAAEAAAAMAAEAAAAdAAMAAAAMAAMAAAAdAAQAAAAMAAMAAAAdAAYAAAANAAIAAAA=")
+tile_set = ExtResource("3_npb5x")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAXAAUAAAAKAAEAAAAXAAYAAAAKAAIAAAAYAAUAAAALAAEAAAAYAAYAAAALAAIAAAAAABAAAAACAAEAAAABABAAAAACAAEAAAACABAAAAACAAEAAAADABAAAAACAAEAAAAEABAAAAACAAEAAAAFABAAAAACAAEAAAAGABAAAAACAAEAAAAHABAAAAACAAEAAAAIABAAAAACAAEAAAAJABAAAAACAAEAAAAKABAAAAACAAEAAAALABAAAAACAAEAAAAMABAAAAACAAEAAAANABAAAAACAAEAAAAOABAAAAACAAEAAAAPABAAAAACAAEAAAAQABAAAAACAAEAAAARABAAAAACAAEAAAASABAAAAACAAEAAAATABAAAAACAAEAAAAUABAAAAACAAEAAAAVABAAAAACAAEAAAAWABAAAAACAAEAAAAXABAAAAACAAEAAAAYABAAAAACAAEAAAAZABAAAAACAAEAAAAaABAAAAACAAEAAAAbABAAAAACAAEAAAAcABAAAAACAAEAAAAdABAAAAACAAEAAAAXAA8AAAABAA4AAAAYAA8AAAACAA4AAAAZAA8AAAABAA4AAAAaAA8AAAACAA4AAAAbAA8AAAABAA4AAAAcAA8AAAABAA4AAAAdAA8AAAACAA4AAAAHAA8AAAAEAA0AAAAIAA8AAAAFAA0AAAAJAA8AAAAGAA0AAAASAA8AAAAEAA0AAAATAA8AAAAFAA0AAAAUAA8AAAAGAA0AAAAAAAAAAAACAAMAAAABAAAAAAACAAMAAAACAAAAAAACAAMAAAADAAAAAAACAAMAAAAEAAAAAAACAAMAAAAFAAAAAAACAAMAAAAGAAAAAAACAAMAAAAHAAAAAAACAAMAAAAIAAAAAAACAAMAAAAJAAAAAAACAAMAAAAKAAAAAAACAAMAAAALAAAAAAACAAMAAAAMAAAAAAACAAMAAAANAAAAAAACAAMAAAAOAAAAAAACAAMAAAAPAAAAAAACAAMAAAAQAAAAAAACAAMAAAARAAAAAAACAAMAAAASAAAAAAACAAMAAAATAAAAAAACAAMAAAAUAAAAAAACAAMAAAAVAAAAAAACAAMAAAAWAAAAAAACAAMAAAAXAAAAAAACAAMAAAAYAAAAAAACAAMAAAAZAAAAAAACAAMAAAAaAAAAAAACAAMAAAAbAAAAAAACAAMAAAAcAAAAAAACAAMAAAAdAAAAAAACAAMAAAADAAEAAAACAAwAAAADAAIAAAAIAAwAAAAbAAEAAAACAAwAAAAbAAIAAAACAA0AAAABAAEAAAACAAwAAAABAAIAAAACAA0AAAAZAAEAAAADAAwAAAAFAAEAAAADAAwAAAAVAAEAAAAEAAwAAAAWAAEAAAAFAAwAAAAXAAEAAAAGAAwAAAACAAIAAAAHAAwAAAACAAMAAAAHAA0AAAADAAMAAAAIAA0AAAAEAAIAAAAJAAwAAAAEAAMAAAAJAA0AAAAcAAEAAAAKAA4AAAAdAAEAAAALAA4AAAAMAAEAAAABAAwAAAAUAAEAAAABAAwAAAAAAAEAAAANAA4AAAA=")
+tile_set = ExtResource("3_npb5x")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 160
+theme_override_constants/margin_top = 19
+theme_override_constants/margin_right = 160
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = -60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_top = NodePath("../ExitButton")
+theme_type_variation = &"FirstButton"
+text = "Play"
+
+[node name="SelectLevelButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Select level"
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../PlayButton")
+text = "Exit game"
+
+[node name="PlayerAnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(46, 240)
+sprite_frames = SubResource("SpriteFrames_scs61")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/SelectLevelButton" to="." method="_on_select_level_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

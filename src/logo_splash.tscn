@@ -1,0 +1,124 @@
+[gd_scene load_steps=9 format=3 uid="uid://74psqpyqubep"]
+
+[ext_resource type="Script" uid="uid://c8swqercgpuhr" path="res://src/logo_splash.gd" id="1_jpouf"]
+[ext_resource type="Theme" uid="uid://brfk3i8rajw3l" path="res://assets/theme.tres" id="1_upbwy"]
+[ext_resource type="AudioStream" uid="uid://ce1pjblkmsfjc" path="res://assets/audio/sounds/intro_opening.ogg" id="5_oj2pu"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mrqqb"]
+load_path = "res://.godot/imported/orama_logo.svg-7a0545a489dd4df1d2b513bc5818435f.ctex"
+
+[sub_resource type="Animation" id="Animation_p8fct"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CompressedTexture2D_mrqqb")]
+}
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sdb4d"]
+load_path = "res://.godot/imported/Bubble_Wizard_Logo-1_1.png-a68aeb675c07b978091ed4c1908de283.ctex"
+
+[sub_resource type="Animation" id="Animation_3teiy"]
+resource_name = "splash"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2.06667, 3.1, 4.1, 5.06667, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.06667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("CompressedTexture2D_mrqqb"), SubResource("CompressedTexture2D_sdb4d")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u6sh0"]
+_data = {
+&"RESET": SubResource("Animation_p8fct"),
+&"splash": SubResource("Animation_3teiy")
+}
+
+[node name="LogoSplash" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_upbwy")
+script = ExtResource("1_jpouf")
+
+[node name="BlackBG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.219608, 0.270588, 0.396078, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_mrqqb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_u6sh0")
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_oj2pu")
+autoplay = true
+bus = &"Sounds"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
